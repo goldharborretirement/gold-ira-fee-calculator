@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gold IRA Fee Calculator: True 10-Year Cost Including the Spread</title>
+<meta name="description" content="Free gold IRA fee calculator. Add up setup, custodian, storage and wire fees plus the spread to see the real cost of a gold IRA over any number of years.">
+<link rel="canonical" href="https://goldharborretirement.github.io/gold-ira-fee-calculator/">
+<style>
+  :root { --navy:#13294B; --gold:#C9A24B; --gold-text:#8A6416; --ink:#1E2430; --muted:#4A5363; --rule:#D9D2C3; --cream:#FAF8F3; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: Georgia, "Times New Roman", serif; color:var(--ink); background:var(--cream); font-size:19px; line-height:1.55; }
+  header { background:var(--navy); color:#fff; padding:28px 20px; }
+  header .wrap, main, footer .wrap { max-width:860px; margin:0 auto; }
+  header a { color:var(--gold); }
+  h1 { font-size:34px; line-height:1.2; margin:0 0 8px; }
+  h2 { font-size:25px; margin:36px 0 10px; color:var(--navy); }
+  main { padding:8px 20px 40px; }
+  a { color:var(--gold-text); }
+  .card { background:#fff; border:1px solid var(--rule); border-radius:10px; padding:22px; margin:22px 0; }
+  .presets button { font:inherit; font-size:17px; margin:0 8px 8px 0; padding:10px 14px; border-radius:8px; border:1px solid var(--navy); background:#fff; color:var(--navy); cursor:pointer; }
+  .presets button:hover, .presets button:focus { background:var(--navy); color:#fff; }
+  .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap:16px 22px; }
+  label { display:block; font-size:17px; font-weight:bold; margin-bottom:4px; }
+  input { width:100%; font:inherit; font-size:19px; padding:10px 12px; border:1px solid #b9b2a3; border-radius:8px; background:#fff; }
+  .hint { font-size:15px; color:var(--muted); margin-top:3px; }
+  .results { display:grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap:14px; }
+  .stat { background:var(--navy); color:#fff; border-radius:10px; padding:16px; }
+  .stat .label { font-size:15px; color:#E6E1D3; }
+  .stat .value { font-size:28px; font-weight:bold; color:var(--gold); }
+  table { width:100%; border-collapse:collapse; font-size:17px; }
+  th, td { text-align:left; padding:8px 6px; border-bottom:1px solid var(--rule); }
+  .small { font-size:15px; color:var(--muted); }
+  footer { border-top:1px solid var(--rule); padding:22px 20px 40px; font-size:16px; color:var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Gold IRA Fee Calculator</h1>
+    <p>See what a gold IRA really costs, including the spread most companies don't print. Built by <a href="https://goldharborretirement.com/">Gold Harbor Retirement</a>, an independent gold IRA review site.</p>
+  </div>
+</header>
+<main>
+  <div class="card presets">
+    <p><strong>Start from a published fee schedule</strong>, or type your own quote below.</p>
+    <button type="button" data-preset="augusta">Augusta Precious Metals</button>
+    <button type="button" data-preset="birch">Birch Gold Group</button>
+    <button type="button" data-preset="blank">Clear (enter my quote)</button>
+    <p class="small">Presets use each company's own published fees, checked October to November 2026. Fees change, so confirm them in writing.</p>
+  </div>
+
+  <div class="card">
+    <div class="grid">
+      <div><label for="amount">Amount going into the IRA ($)</label><input id="amount" type="number" min="0" step="1000" value="50000"></div>
+      <div><label for="years">Years you plan to hold</label><input id="years" type="number" min="1" max="40" step="1" value="10"></div>
+      <div><label for="setup">Setup fee, one time ($)</label><input id="setup" type="number" min="0" step="1" value="50"></div>
+      <div><label for="wire">Wire or transfer fee, one time ($)</label><input id="wire" type="number" min="0" step="1" value="0"></div>
+      <div><label for="custodian">Custodian or management fee, per year ($)</label><input id="custodian" type="number" min="0" step="1" value="125"></div>
+      <div><label for="storage">Storage fee, per year ($)</label><input id="storage" type="number" min="0" step="0.01" value="110"></div>
+      <div><label for="spread">Spread on your purchase (%)</label><input id="spread" type="number" min="0" max="60" step="0.1" value="5"><div class="hint">Ask for this in writing: "What spread am I paying on these exact coins?"</div></div>
+    </div>
+  </div>
+
+  <div class="results" aria-live="polite">
+    <div class="stat"><div class="label">First-year fees</div><div class="value" id="r-first">$0</div></div>
+    <div class="stat"><div class="label">Fees each year after</div><div class="value" id="r-after">$0</div></div>
+    <div class="stat"><div class="label">Cost of the spread</div><div class="value" id="r-spread">$0</div></div>
+    <div class="stat"><div class="label">Total cost over <span id="r-years">10</span> years</div><div class="value" id="r-total">$0</div></div>
+  </div>
+  <p id="r-breakeven" class="card"></p>
+
+  <h2>Why the spread matters more than the yearly fees</h2>
+  <p>Companies that publish flat fees land at about $235 a year after the first year. The spread is different. It is the gap between the price you pay for the metal and the price a dealer would pay you to buy it back.</p>
+  <p>On a $50,000 order, a 5% spread is $2,500. That is about ten years of yearly fees, paid on day one.</p>
+  <p>Read the full breakdown: <a href="https://goldharborretirement.com/gold-ira-fees-explained-setup-storage-custodian-and-what-they-cost-over-10-years/">gold IRA fees explained, with the 10-year cost</a>.</p>
+
+  <h2>The two published schedules used for the presets</h2>
+  <table>
+    <thead><tr><th>Company</th><th>Setup</th><th>Custodian/Mgmt</th><th>Storage</th><th>Wire</th><th>First year</th><th>After</th><th>Minimum</th></tr></thead>
+    <tbody>
+      <tr><td>Augusta Precious Metals</td><td>$50</td><td>$125/yr</td><td>$110/yr</td><td>none listed</td><td>$285</td><td>$235</td><td>$50,000</td></tr>
+      <tr><td>Birch Gold Group</td><td>$50</td><td>$125/yr</td><td>$110/yr</td><td>$30</td><td>$315</td><td>$235</td><td>$5,000 "minimum recommended to start"</td></tr>
+    </tbody>
+  </table>
+  <p class="small">Source: each company's own website, checked October to November 2026.</p>
+  <p>See how 10 companies compare on published fees: <a href="https://goldharborretirement.com/we-compared-published-gold-ira-fees-across-10-companies-heres-what-we-found/">the Gold Harbor Retirement fee study</a>.</p>
+</main>
+<footer>
+  <div class="wrap">
+    <p>Made by Carlos Valiente, founder of <a href="https://goldharborretirement.com/">Gold Harbor Retirement</a>. Open source on <a href="https://github.com/goldharborretirement/gold-ira-fee-calculator">GitHub</a> under the MIT license.</p>
+    <p>Gold Harbor Retirement earns referral fees from some of the companies it covers. That never changes how a company is rated. Investments carry risk. Past performance is not a guarantee of future results. This calculator is education, not financial advice.</p>
+  </div>
+</footer>
+<script>
+  var PRESETS = {
+    augusta: { setup: 50, wire: 0, custodian: 125, storage: 110 },
+    birch:   { setup: 50, wire: 30, custodian: 125, storage: 110 },
+    blank:   { setup: 0, wire: 0, custodian: 0, storage: 0 }
+  };
+  var ids = ['amount', 'years', 'setup', 'wire', 'custodian', 'storage', 'spread'];
+  function num(id) { var v = parseFloat(document.getElementById(id).value); return isFinite(v) && v > 0 ? v : 0; }
+  function money(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
+  function calc() {
+    var amount = num('amount'), years = Math.max(1, Math.round(num('years')) || 1);
+    var yearly = num('custodian') + num('storage');
+    var first = num('setup') + num('wire') + yearly;
+    var spreadCost = amount * num('spread') / 100;
+    var total = first + yearly * (years - 1) + spreadCost;
+    document.getElementById('r-first').textContent = money(first);
+    document.getElementById('r-after').textContent = money(yearly);
+    document.getElementById('r-spread').textContent = money(spreadCost);
+    document.getElementById('r-years').textContent = years;
+    document.getElementById('r-total').textContent = money(total);
+    var be = amount > 0 ? (total / amount) * 100 : 0;
+    document.getElementById('r-breakeven').textContent = amount > 0
+      ? 'To break even after ' + years + ' year' + (years === 1 ? '' : 's') + ', the value of your metal would need to rise about ' + be.toFixed(1) + '% (' + money(total) + ') before you come out ahead.'
+      : 'Enter the amount going into the IRA to see your break-even point.';
+  }
+  document.querySelectorAll('[data-preset]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var p = PRESETS[b.getAttribute('data-preset')];
+      Object.keys(p).forEach(function (k) { document.getElementById(k).value = p[k]; });
+      calc();
+    });
+  });
+  ids.forEach(function (id) { document.getElementById(id).addEventListener('input', calc); });
+  calc();
+</script>
+</body>
+</html>
